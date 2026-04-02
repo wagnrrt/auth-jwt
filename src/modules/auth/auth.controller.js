@@ -11,5 +11,17 @@ export const login = async (req, res) => {
   const { email, password } = result.data
   const { accessToken, refreshToken } = await loginUser(req.server.db, email, password)
 
-  return res.code(201).send({ accessToken, refreshToken })
+  res.setCookie('accessToken', accessToken, {
+    httpOnly: true,
+    secure: true,
+    maxAge: 15 * 60 * 1000,
+    sameSite: 'strict'
+  })
+
+  return res.setCookie('refreshToken', refreshToken, {
+    httpOnly: true,
+    secure: true,
+    maxAge: 15 * 60 * 1000,
+    sameSite: 'strict'
+  })
 }

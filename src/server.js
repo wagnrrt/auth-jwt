@@ -1,6 +1,7 @@
 import 'dotenv/config'
 import Fastify from 'fastify'
 import { pool } from './plugin/db.js'
+import cookie from '@fastify/cookie'
 import { errorHandler } from './plugin/error-handler.js'
 import { usersRoutes } from './modules/users/users.routes.js'
 import { authRoutes } from './modules/auth/auth.routes.js'
@@ -11,6 +12,7 @@ export const server = Fastify({
 
 server.register(errorHandler)
 server.decorate('db', pool)
+server.register(cookie)
 server.register(usersRoutes, authRoutes)
 
 try {
