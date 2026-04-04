@@ -1,27 +1,31 @@
 import { loginSchema } from "../../schemas/auth.schema.js"
 import { loginUser } from "./auth.service.js"
 
-export const login = async (req, res) => {
-  const result = loginSchema.safeParse(req.body)
-  if (!result.success) return res.status(400).send({
+export const login = async (request, reply) => {
+  const result = loginSchema.safeParse(request.body)
+  if (!result.success) return reply.code(400).send({
     error: 'validation error',
-    details: result.error.issues
+    // details: result.error.issues
   })
 
   const { email, password } = result.data
-  const { accessToken, refreshToken } = await loginUser(req.server.db, email, password)
+  const { accessToken, refreshToken } = await loginUser(request.server.db, email, password)
 
-  res.setCookie('accessToken', accessToken, {
+  reply.setCookie('accessToken', accessToken, {
     httpOnly: true,
-    secure: true,
+    secure: process.env.NODE_ENV === 'production',
     maxAge: 15 * 60 * 1000,
     sameSite: 'strict'
   })
 
-  return res.setCookie('refreshToken', refreshToken, {
+  reply.setCookie('refreshToken', refreshToken, {
     httpOnly: true,
-    secure: true,
-    maxAge: 15 * 60 * 1000,
+    secure: process.env.NODE_ENV === 'production',
+    maxAge: 3 * 24 * 60 * 60 * 1000,
     sameSite: 'strict'
+  })
+
+  return reply.code(200).send({
+    message: 'login successful'
   })
 }
