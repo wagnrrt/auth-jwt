@@ -1,5 +1,7 @@
-import { create as createUser } from "./users.controller.js"
+import { verifyAccessToken } from "../../hooks/verify.jwt.js"
+import { create, me } from "./users.controller.js"
 
 export async function usersRoutes(app) {
-  app.post('/users', createUser)
+  app.get('/users/me', { preHandler: verifyAccessToken }, me)
+  app.post('/users', create)
 }
