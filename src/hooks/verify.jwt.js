@@ -10,7 +10,6 @@ export async function verifyAccessToken(request, reply) {
   try {
     const payload = await verifyToken(token, 'access')
     request.user = payload
-    console.log('payload:', payload)
   } catch (err) {
     return reply.code(401).send({ error: 'unauthorized' })
   }
