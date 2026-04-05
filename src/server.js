@@ -10,10 +10,12 @@ export const server = Fastify({
   logger: true
 })
 
-server.register(errorHandler)
+errorHandler(server)
+
 server.decorate('db', pool)
 server.register(cookie)
-server.register(usersRoutes, authRoutes)
+server.register(usersRoutes)
+server.register(authRoutes)
 
 try {
   await server.listen({ port: 3000 })
