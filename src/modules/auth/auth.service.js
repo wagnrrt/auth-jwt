@@ -1,5 +1,5 @@
 import bcrypt from 'bcrypt'
-import { generateTokens } from '../../lib/jwt.js'
+import { generateTokens, verifyToken } from '../../lib/jwt.js'
 
 export const loginUser = async (db, email, password) => {
   const [rows] = await db.query(
@@ -14,4 +14,9 @@ export const loginUser = async (db, email, password) => {
   if (!isPasswordValid) throw new Error('invalid credentials')
 
   return generateTokens(user.id)
+}
+
+export const refreshSession = async (token) => {
+  const payload = await verifyToken(token, 'refresh')
+  return generateTokens(payload.sub)
 }
