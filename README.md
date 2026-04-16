@@ -85,14 +85,16 @@ src/
 ## 🔐 Endpoints da API
 
 ### Autenticação
-- `POST /auth/register` - Registrar novo usuário
-- `POST /auth/login` - Login e obtenção de tokens
-- `POST /auth/refresh` - Renovar tokens
-- `POST /auth/logout` - Logout
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| `POST` | `/login` | Login e obtenção de tokens (access + refresh) |
+| `POST` | `/refresh` | Renovar tokens expirados |
 
-### Usuários (protegido)
-- `GET /users` - Listar usuários
-- `GET /users/:id` - Obter usuário específico
+### Usuários
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| `POST` | `/users` | Criar novo usuário (registro) |
+| `GET` | `/users/me` | Obter dados do usuário atual (protegido com JWT) |
 
 ## 📖 Conceitos JWT Aprendidos
 
